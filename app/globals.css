@@ -1,39 +1,48 @@
 @import "tailwindcss";
 
-:root {
-  --background: #F9F9F9;
-  --foreground: #111111;
-  --font-sans: var(--font-satoshi);
-  --font-mono: var(--font-satoshi);
+@custom-variant rollover-motion {
+  @media (prefers-reduced-motion: no-preference) {
+    @slot;
+  }
+  :where([data-rollover-preview]) & { @slot; }
+}
+
+@custom-variant engaged {
+  @media (hover: hover) {
+    :where(a, button, summary):hover & { @slot; }
+  }
+  :where(a, button, summary):is(:focus-visible, :active, [data-pressed]) & { @slot; }
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-satoshi);
-  --font-mono: var(--font-satoshi);
+  --font-sans: var(--font-stack-sans-text), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-stack-sans-headline), var(--font-stack-sans-text), "Helvetica Neue", Arial, sans-serif;
 }
 
-html {
-  scroll-behavior: smooth;
+@utility page-container {
+  @apply w-full px-4 md:px-[1.2vw];
 }
 
-body {
-  margin: 0;
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-satoshi), "Helvetica Neue", Helvetica, Arial, sans-serif;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-button {
-  font: inherit;
-}
-
-* {
-  box-sizing: border-box;
+@theme {
+  --color-paper: #f7f7f7;
+  --color-surface: #eeede8;
+  --color-ink: #181916;
+  --color-muted: #595a53;
+  --color-rule: #c9c9bf;
+  --color-accent: #b3f509;
+  --spacing-header: 5.5rem;
+  --spacing-section: clamp(4rem, 8vw, 9rem);
+  --spacing-grid: clamp(0.9rem, 1.8vw, 2rem);
+  --radius-control: 0.1875rem;
+  --text-display: clamp(2.8rem, 7.9vw, 9rem);
+  --text-statement: clamp(1.85rem, 3.45vw, 4.25rem);
+  --text-section: clamp(2.4rem, 5.4vw, 6.4rem);
+  --text-caption: 0.75rem;
+  --tracking-display: -0.05em;
+  --tracking-label: 0.065em;
+  --leading-display: 0.92;
+  --ease-studio: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-roll: cubic-bezier(0.76, 0, 0.24, 1);
+  --motion-roll: 400ms;
+  --default-transition-duration: 220ms;
 }

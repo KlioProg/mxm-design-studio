@@ -1,113 +1,98 @@
-"use client";
+import type { ReactNode } from "react";
+import { Arrow, Photograph, pillAction, pillArrow, TextRollover, sectionOffset } from "./editorial";
+import { PracticeIndex } from "./practice-index";
+import { studio } from "./studio-content";
 
-import RandomLetterSwap from "@/components/ui/m-random-letter-swap-1";
-import Carousel, { type CarouselSlide } from "@/components/ui/carousel";
-import FlowArt, { FlowSection } from "@/components/ui/story-scroll";
+const studioActionClass = `${pillAction} bg-ink text-paper`;
 
-type StudioStoryProps = {
-  intro: string;
-  primaryImage: string;
-  detailImage: string;
-  slides: CarouselSlide[];
-};
-
-export function StudioStory({ intro, primaryImage, detailImage, slides }: StudioStoryProps) {
+function Statement({ text, indent, children }: { text: string; indent: string; children?: ReactNode }) {
   return (
-    <FlowArt aria-label="About MXM Design Studio">
-      <FlowSection aria-label="Our studio" panelClassName="bg-[#f35b04] text-[#171412]">
-        <div data-flow-accent aria-hidden="true" className="absolute -right-8 top-14 h-44 w-44 rounded-full border-[18px] border-[#ffbe0b] sm:h-64 sm:w-64" />
-        <div data-flow-accent aria-hidden="true" className="absolute bottom-10 right-[26%] h-16 w-16 rotate-45 bg-[#3a86ff]" />
-        <div className="flex items-center justify-between border-b border-[#171412]/50 pb-3 text-[10px] font-[900] uppercase tracking-[0.04em]">
-          <span>01 / The studio</span>
-          <span>Manila — Philippines</span>
-        </div>
+    <div data-statement-reveal="" className="after:block after:h-(--statement-travel)">
+      <div data-statement-stage="" className="sticky top-(--statement-top) flex min-h-[75svh] flex-col justify-center py-12 md:min-h-svh md:py-16">
+        <p data-statement-copy="" className={`font-display text-statement leading-[1.13] font-normal tracking-tight text-black ${indent}`}>
+          {text.split(/(\s+)/).map((part, index) => (
+            part.trim() ? <span key={index} data-statement-word="">{part}</span> : part
+          ))}
+        </p>
+        {children}
+      </div>
+    </div>
+  );
+}
 
-        <div className="grid items-end gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
-          <h2 className="max-w-[760px] text-[clamp(3.2rem,8.5vw,8.5rem)] font-[900] uppercase leading-[0.78] tracking-[-0.09em]">
-            Rooms with a point of view.
+export function StudioApproach() {
+  return (
+    <section aria-label="Our approach" className={sectionOffset}>
+      <Statement text={studio.approach} indent="indent-[clamp(2.5rem,11vw,16rem)]">
+        <a href="#info" className={`${studioActionClass} mt-[clamp(2rem,4vw,4.5rem)]`}>
+          <TextRollover text="Discover our studio" />
+          <span className={pillArrow}><Arrow direction="right" /></span>
+        </a>
+      </Statement>
+    </section>
+  );
+}
+
+export function StudioStory() {
+  return (
+    <section id="info" aria-labelledby="studio-title" className={`page-container ${sectionOffset} pt-[clamp(2rem,5vw,6rem)]`}>
+      <h2 id="studio-title" className="sr-only">Our studio</h2>
+      <div id="about-our-studio" className={sectionOffset}>
+        <Statement text={studio.intro} indent="indent-[clamp(2.5rem,18vw,22rem)]" />
+      </div>
+    </section>
+  );
+}
+
+export function ArchitecturalThinking() {
+  return (
+    <section data-architecture-narrative="" aria-labelledby="thinking-title" className="page-container pt-[clamp(3.5rem,7vw,7rem)] text-black">
+      <div className="grid grid-cols-12 items-start gap-x-grid gap-y-7">
+        <div data-interlude-model="" className="relative col-span-7 aspect-[7/4] mix-blend-multiply md:col-span-3 md:col-start-2">
+          <Photograph src="/work/samal-model.webp" alt="Isometric model of the Samal Rest House, terraces and planted grounds" sizes="(min-width: 768px) 24vw, 55vw" fit="contain" />
+        </div>
+        <div className="relative col-span-11 col-start-2 aspect-[5/3] overflow-hidden bg-surface md:col-span-7 md:col-start-6 md:mt-[clamp(2.75rem,7vw,6.5rem)]">
+          <div data-interlude-exterior="" className="absolute inset-0">
+            <Photograph src="/work/samal-veranda.webp" alt="Samal Rest House visualization with deep eaves shading the open veranda" sizes="(min-width: 768px) 57vw, 88vw" />
+          </div>
+        </div>
+      </div>
+
+      <div className="flex flex-col justify-center pt-14 pb-10 md:min-h-svh md:py-16">
+        <div className="grid gap-5 md:grid-cols-12 md:gap-grid lg:items-end">
+          <h2 id="thinking-title" className="-mb-[0.1em] overflow-clip pb-[0.1em] font-display text-[clamp(2.75rem,13.2vw,3.1rem)] leading-[0.98] font-normal tracking-[-0.04em] md:col-span-7 md:text-[clamp(3.1rem,7.5vw,8.5rem)]">
+            <span className="block">Beyond form.</span>
           </h2>
-          <div className="grid grid-cols-[0.7fr_1fr] items-end gap-4">
-            <div className="pb-1 text-[13px] leading-[1.6] sm:text-[15px]">{intro}</div>
-            <img src={detailImage} alt="MXM interior detail" className="aspect-[0.82/1] w-full object-cover" />
+          <p data-thinking-description="" className="max-w-[38ch] text-base leading-snug font-normal md:col-span-5 md:text-lg">
+            We design for the people who use a space and the climate they live in. At the Samal Rest House, an open plan follows the hilltop, framing views and connecting daily life to the outdoors.
+          </p>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-12 items-start gap-x-grid gap-y-7 pb-[clamp(2rem,5vw,6rem)]">
+        <figure className="col-span-7 col-start-6 md:col-span-4 md:col-start-9 md:row-start-1 md:mt-[clamp(2rem,6vw,6rem)]">
+          <div className="relative aspect-[5/4]">
+            <Photograph src="/work/samal-site-plan.webp" alt="Site plan showing the house, gardens and hilltop contours" sizes="(min-width: 768px) 32vw, 55vw" fit="contain" className="mix-blend-multiply" />
           </div>
-        </div>
-
-        <div className="flex flex-wrap items-end justify-between gap-5 border-t border-[#171412]/50 pt-4">
-          <div className="flex gap-2" aria-label="Material palette">
-            <span className="h-5 w-5 rounded-full bg-[#ffbe0b]" />
-            <span className="h-5 w-5 rounded-full bg-[#3a86ff]" />
-            <span className="h-5 w-5 rounded-full bg-[#171412]" />
+          <figcaption className="mt-2 text-xs md:text-sm">Site plan · Samal Rest House, Island Garden City of Samal</figcaption>
+        </figure>
+        <div className="col-span-10 md:col-span-7 md:col-start-1 md:row-start-1">
+          <div className="relative aspect-[8/5] overflow-hidden bg-surface">
+            <Photograph src="/work/samal-interior.webp" alt="Daylight crosses timber finishes and the floor of a Samal Rest House bedroom" sizes="(min-width: 768px) 57vw, 80vw" />
           </div>
-          <RandomLetterSwap
-            label="About Our Studio \u2192"
-            href="#projects"
-            className="h-[34px] min-w-[176px] rounded-full bg-[#171412] px-4 text-[11px] text-[#f7f7f7]"
-            textClassName="text-[#f7f7f7]"
-            hoverTextClassName="text-[#f7f7f7]"
-            hoverBackgroundColor="#3a86ff"
-            letterSpacing="-0.05em"
-          />
+          <p className="mt-3 max-w-[34ch] text-sm leading-snug font-normal md:text-base">
+            Deep eaves shade the veranda. Continuous windows bring daylight and natural ventilation into the rooms.
+          </p>
         </div>
-      </FlowSection>
+      </div>
+    </section>
+  );
+}
 
-      <FlowSection aria-label="Our approach" panelClassName="bg-[#3a86ff] text-[#f7f2ea]">
-        <div data-flow-accent aria-hidden="true" className="absolute -left-10 top-20 h-40 w-40 rounded-full bg-[#ffbe0b] sm:h-56 sm:w-56" />
-        <div data-flow-accent aria-hidden="true" className="absolute bottom-12 right-10 h-24 w-24 rounded-full border-[12px] border-[#f35b04]" />
-        <div className="flex items-center justify-between border-b border-[#f7f2ea]/40 pb-3 text-[10px] font-[900] uppercase tracking-[0.04em]">
-          <span>02 / Our approach</span>
-          <span>Since 2017</span>
-        </div>
-
-        <div className="grid items-end gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-14">
-          <img src={primaryImage} alt="MXM residential project" className="aspect-[1/0.8] w-full object-cover lg:aspect-[0.86/1]" />
-          <div>
-            <p className="mb-5 max-w-[480px] text-[13px] leading-[1.6] text-[#f7f2ea]/78 sm:text-[15px]">
-              We bring planning, architecture, interiors and material decisions into one considered conversation.
-            </p>
-            <h2 className="max-w-[800px] text-[clamp(3.2rem,8.5vw,8.5rem)] font-[900] uppercase leading-[0.78] tracking-[-0.09em]">
-              Made to be lived in.
-            </h2>
-          </div>
-        </div>
-
-        <div className="grid gap-4 border-t border-[#f7f2ea]/40 pt-4 text-[11px] leading-[1.45] sm:grid-cols-3 sm:text-[12px]">
-          <p><span className="block font-[900] uppercase">01 — Context</span>Spaces that belong to their site.</p>
-          <p><span className="block font-[900] uppercase">02 — Material</span>Surfaces selected for how they age.</p>
-          <p><span className="block font-[900] uppercase">03 — Atmosphere</span>Light, comfort and feeling in balance.</p>
-        </div>
-      </FlowSection>
-
-      <FlowSection id="projects" aria-label="Featured works" panelClassName="bg-[#ffbe0b] text-[#171412]">
-        <div data-flow-accent aria-hidden="true" className="absolute -right-8 -top-10 h-40 w-40 rounded-full bg-[#f35b04] sm:h-56 sm:w-56" />
-        <div data-flow-accent aria-hidden="true" className="absolute bottom-16 left-[28%] h-20 w-20 rotate-45 border-[12px] border-[#3a86ff]" />
-        <div className="relative z-10 flex items-center justify-between border-b border-[#171412]/50 pb-3 text-[10px] font-[900] uppercase tracking-[0.04em]">
-          <span>03 / Featured works</span>
-          <span>Selected projects</span>
-        </div>
-
-        <div className="relative z-10 py-2">
-          <h2 className="text-[clamp(2.7rem,7vw,6.5rem)] font-[900] uppercase leading-[0.8] tracking-[-0.09em]">
-            Built with feeling.
-          </h2>
-        </div>
-
-        <div className="relative z-10">
-          <Carousel slides={slides} />
-        </div>
-
-        <div className="relative z-10 flex justify-end border-t border-[#171412]/50 pt-4">
-          <RandomLetterSwap
-            label="View All Projects \u2192"
-            href="#projects"
-            className="h-[36px] min-w-[200px] rounded-full bg-[#171412] px-4 text-[12px] text-[#f7f7f7]"
-            textClassName="text-[#f7f7f7]"
-            hoverTextClassName="text-[#f7f7f7]"
-            hoverBackgroundColor="#3a86ff"
-            letterSpacing="-0.07em"
-            scrambleDuration={820}
-          />
-        </div>
-      </FlowSection>
-    </FlowArt>
+export function StudioPractice() {
+  return (
+    <section id="practice" aria-labelledby="practice-title" className={`page-container ${sectionOffset} text-black`}>
+      <PracticeIndex />
+    </section>
   );
 }

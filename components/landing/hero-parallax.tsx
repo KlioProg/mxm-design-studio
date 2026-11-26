@@ -1,71 +1,37 @@
-"use client";
+import { Arrow, Photograph, TextRollover } from "./editorial";
+import { photos, studio } from "./studio-content";
 
-import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import { gsap } from "gsap";
-import RandomLetterSwap from "@/components/ui/m-random-letter-swap-1";
+const titleLines = ["Architecture is at the", "heart of everything we do."];
 
-type HeroParallaxProps = {
-  title: string;
-  subtitle: string;
-  image: string;
-  imageAlt: string;
-};
-
-export function HeroParallax({ title, subtitle, image, imageAlt }: HeroParallaxProps) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const imageRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      if (!sectionRef.current || !imageRef.current) return;
-
-      gsap.to(imageRef.current, {
-        yPercent: -18,
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
-    },
-    { scope: sectionRef },
-  );
+export function HeroEntrance({ title, subtitle, image }: { title: string; subtitle?: string; image: string }) {
+  const lines = title.trim() === studio.title ? titleLines : [title];
 
   return (
-    <section ref={sectionRef} className="relative bg-[#F9F9F9]">
-      <div className="sticky top-9 z-0 flex min-h-[400px] flex-col justify-between pb-4 pt-2 sm:min-h-[420px] lg:min-h-[440px]">
-        <div className="px-4 pt-4 sm:px-5 lg:px-7">
-          <h1 className="m-0 max-w-[1260px] text-[2.8rem] font-[700] uppercase leading-[0.8] tracking-[-0.06em] text-[#111111] sm:text-[5.4rem] md:text-[7.2rem] lg:text-[10rem]">
-            {title}
-          </h1>
-        </div>
-
-        <div className="flex items-end justify-between gap-4 px-4 pb-1 sm:px-5 lg:px-7">
-          <RandomLetterSwap
-            label="Scroll \u2193"
-            href="#info"
-            className="h-[34px] min-w-[112px] rounded-full bg-[#111111] px-4 text-[11px] text-[#f7f7f7]"
-            textClassName="text-[#f7f7f7]"
-            hoverTextClassName="text-[#f7f7f7]"
-            hoverBackgroundColor="#3a86ff"
-            letterSpacing="-0.06em"
-            scrambleDuration={760}
-          />
-          <div className="flex max-w-[280px] items-start gap-3 text-[11px] leading-[1.5] text-[#444444]">
-            <span className="mt-1 block h-10 w-px bg-[#111111]" aria-hidden="true" />
-            <p>
-              <span className="block font-[650] uppercase tracking-[0.12em] text-[#111111]">Since 2017,</span>
-              <span className="mt-1 block font-[650]">{subtitle}</span>
-            </p>
-          </div>
+    <section aria-labelledby="hero-title" className="page-container">
+      <div className="grid min-h-[65svh] grid-rows-[1fr_auto] gap-y-8 pt-12 pb-3 md:min-h-[calc(100svh-3.5rem)] md:pt-0">
+        <h1 id="hero-title" aria-label={title} className="self-center font-display text-[clamp(2.25rem,11.5vw,2.75rem)] leading-[0.99] font-normal tracking-display max-sm:text-balance sm:text-[clamp(2.75rem,7.6vw,10rem)] sm:tracking-tight">
+          {lines.map((line, index) => (
+            <span key={line} className="block overflow-clip pb-[0.12em] -mb-[0.12em]">
+              <span data-hero-line="" className="block wrap-break-word">{line}{index < lines.length - 1 && " "}</span>
+            </span>
+          ))}
+        </h1>
+        <div className="flex items-end justify-end gap-4">
+          {subtitle && <p className="mr-auto max-w-sm text-sm tracking-tight md:text-base">{subtitle}</p>}
+          <a href="#projects" className="group/rollover inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-bold tracking-tight md:text-lg">
+            <TextRollover text="View" /><Arrow direction="down" />
+          </a>
         </div>
       </div>
-
-      <div ref={imageRef} className="relative z-10 -mt-1 overflow-hidden border-y border-[#111111]/50 bg-[#f35b04]">
-        <img src={image} alt={imageAlt} className="h-[380px] w-full object-cover sm:h-[452px] md:h-[560px] lg:h-[700px]" />
+      <div className="grid grid-cols-10 items-end gap-y-5">
+        <div data-hero-image="" className="relative col-span-10 aspect-[5/4] overflow-hidden bg-surface sm:col-span-6">
+          <div data-parallax-image="" className="absolute inset-0">
+            <Photograph src={image} alt={image === photos.exterior ? "Toril Residence exterior with broad eaves and timber soffits" : "Featured architecture from MXM Design Studio"} sizes="(min-width: 640px) 60vw, 100vw" eager />
+          </div>
+        </div>
+        <div data-hero-image="" className="relative col-span-5 col-start-6 aspect-[5/6] overflow-hidden bg-surface sm:col-span-3 sm:col-start-8">
+          <Photograph src={photos.dining} alt="Toril Residence kitchen and dining area lit by high windows" sizes="(min-width: 640px) 30vw, 50vw" />
+        </div>
       </div>
     </section>
   );

@@ -1,11 +1,12 @@
 import { urlFor } from "@/sanity/lib/image";
+import type { SanityImageSource } from "@sanity/image-url";
 
 type ArchitectureSectionData = {
   title?: string;
   subtitle?: string;
   intro?: string;
   ctaLabel?: string;
-  heroImage?: any;
+  heroImage?: SanityImageSource;
   heroLabel?: string;
   heroYear?: string;
   navigation?: string[];
@@ -17,7 +18,7 @@ type ProjectCardData = {
   location?: string;
   year?: string;
   shortDescription?: string;
-  image?: any;
+  image?: SanityImageSource;
 };
 
 type ArchitectureSectionProps = {
@@ -35,7 +36,7 @@ const fallbackSection: ArchitectureSectionData = {
   navigation: ["Works", "Studio", "Process", "Gallery"],
 };
 
-const fallbackProjects: ProjectCardData[] = [
+const fallbackProjects = [
   {
     _id: "1",
     title: "Smeph repair House",
