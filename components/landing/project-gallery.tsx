@@ -1,76 +1,75 @@
-"use client";
+import Link from "next/link";
+import { Arrow, darkPillAction, interactivePhoto, photoCorners, Photograph, PillLabel, sectionOffset, TextRollover } from "./editorial";
+import { projectHref, type Project } from "./studio-content";
+import { ProjectImageTransition } from "@/components/site/route-transition";
 
-import { Fragment, useRef, useState, type ReactNode } from "react";
-import { Button } from "@/components/ui/button";
-import { Arrow, interactivePhoto, label, Photograph, TextRollover, sectionOffset } from "./editorial";
-import type { Project } from "./studio-content";
+type Composition = {
+  position: string;
+  frame: string;
+  sizes: string;
+  reveal?: string;
+  parallax?: boolean;
+  showYear?: boolean;
+  crop?: string;
+};
 
-const compositions = [
-  { position: "col-span-11 md:col-span-7", ratio: "aspect-[4/3]", sizes: "(min-width: 768px) 58vw, 92vw" },
-  { position: "col-span-9 col-start-4 md:col-span-5 md:col-start-8", ratio: "aspect-[4/5]", sizes: "(min-width: 768px) 42vw, 75vw" },
-  { position: "col-span-10 col-start-2 md:col-span-7 md:col-start-3", ratio: "aspect-[7/5]", sizes: "(min-width: 768px) 58vw, 84vw" },
-  { position: "col-span-10 md:col-span-6", ratio: "aspect-[5/4]", sizes: "(min-width: 768px) 50vw, 84vw" },
+const compositions: Composition[] = [
+  { position: "col-[1/span_76] row-start-1", frame: "aspect-[8/5]", sizes: "75vw", reveal: "bottom", parallax: true, showYear: true },
+  { position: "col-[65/span_36] row-start-2 mt-[clamp(1.5rem,7.8vw,9rem)]", frame: "aspect-[3/4]", sizes: "85vw" },
+  { position: "col-[1/span_43] row-start-3 mt-[clamp(1.25rem,4vw,5rem)]", frame: "aspect-[3/4]", sizes: "100vw", crop: "object-right" },
+  { position: "col-span-full row-start-4 mt-[clamp(1.5rem,8vw,10rem)] w-[85%] justify-self-center", frame: "aspect-video", sizes: "83vw", reveal: "left", parallax: true, showYear: true },
+  { position: "col-[1/span_52] row-start-5 mt-[clamp(2rem,9.5vw,12rem)]", frame: "aspect-[4/3]", sizes: "51vw" },
+  { position: "col-[55/span_46] row-start-5 mt-[clamp(3rem,16.8vw,21rem)]", frame: "aspect-[3/4]", sizes: "45vw" },
+  { position: "col-[29/span_72] row-start-6 mt-[clamp(1.5rem,8.4vw,10rem)]", frame: "aspect-[8/5]", sizes: "70vw", reveal: "right" },
 ];
 
-export function ProjectGallery({ projects, title, approach }: { projects: Project[]; title: string; approach: ReactNode }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [selected, select] = useState<number | null>(null);
-  const project = projects[selected ?? 0];
-  const change = (direction: number) => select(index => ((index ?? 0) + direction + projects.length) % projects.length);
+const archiveCompositions: Composition[] = [
+  { position: "col-[1/span_65] mt-[clamp(2rem,8vw,10rem)]", frame: "aspect-[8/5]", sizes: "64vw", showYear: true },
+  { position: "col-[58/span_43] mt-[clamp(2rem,8vw,10rem)]", frame: "aspect-[5/4]", sizes: "54vw", parallax: true, showYear: true },
+  { position: "col-[14/span_74] mt-[clamp(2rem,8vw,10rem)]", frame: "aspect-video", sizes: "72vw", showYear: true },
+];
 
+export function ProjectFigures({ projects }: { projects: Project[] }) {
   return (
-    <section id="projects" aria-labelledby="projects-title" className={`page-container ${sectionOffset} pt-[clamp(5rem,12vw,14rem)]`}>
-      <h2 id="projects-title" className="mb-5 text-lg font-bold tracking-tight md:mb-7 md:text-2xl">{title}</h2>
-      <div className="grid gap-y-[clamp(4.5rem,13vw,16rem)]">
-        {projects.map((work, index) => {
-          const { position, ratio, sizes } = compositions[index % compositions.length];
-          const parallax = index === 0 || index === 3;
-          return (
-            <Fragment key={work._id}>
-              <div className="grid grid-cols-12">
-                <Button type="button" variant="project" size="content" className={position} aria-label={`View ${work.title}`} aria-haspopup="dialog"
-                  onClick={() => { select(index); dialog.current?.showModal(); }}>
-                  <span data-image-reveal={parallax ? "" : undefined} className={`relative block overflow-hidden bg-surface ${ratio}`}>
-                    <span data-parallax-image={parallax ? "" : undefined} className="absolute inset-0">
-                      {work.image && <Photograph src={work.image} alt="" sizes={sizes} className={interactivePhoto} />}
-                    </span>
-                  </span>
-                  <span className="mt-3 flex items-start justify-between gap-3 text-sm leading-tight tracking-tight md:text-base">
-                    <span>
-                      <TextRollover text={work.title} className="font-bold" />
-                      {work.location && <span className="block font-normal">{work.location}</span>}
-                    </span>
-                    <Arrow />
-                  </span>
-                </Button>
-              </div>
-              {index === 2 && approach}
-            </Fragment>
-          );
-        })}
-      </div>
-      {project && <dialog ref={dialog} aria-labelledby="project-title" className="fixed inset-0 m-auto max-h-[94dvh] w-[min(94vw,72rem)] overflow-y-auto bg-paper p-4 text-ink backdrop:bg-ink/85 md:p-6"
-        onClose={() => select(null)}
-        onKeyDown={event => {
-          if (event.key === "ArrowLeft") change(-1);
-          if (event.key === "ArrowRight") change(1);
-        }}>
-        <div className="flex items-center justify-between gap-4">
-          <h3 id="project-title" aria-live="polite" className="text-2xl font-bold tracking-tight">{project.title}</h3>
-          <Button type="button" variant="ghost" onClick={() => dialog.current?.close()}><TextRollover text="Close ×" /></Button>
-        </div>
-        {selected !== null && project.image && <div className="relative my-3 h-[58dvh] bg-surface">
-          <Photograph src={project.image} alt={project.title} sizes="(min-width: 1152px) 1100px, 90vw" fit="contain" eager />
-        </div>}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm font-normal">{[project.location, project.year].filter(Boolean).join(" · ")}</p>
-          {projects.length > 1 && <div className={`flex items-center gap-4 ${label}`}>
-            <Button variant="ghost" onClick={() => change(-1)} type="button"><TextRollover text="← Previous" /></Button>
-            <Button variant="ghost" onClick={() => change(1)} type="button"><TextRollover text="Next →" /></Button>
-          </div>}
-        </div>
-        {project.shortDescription && <p className="mt-2 max-w-prose">{project.shortDescription}</p>}
-      </dialog>}
+    <div className="grid grid-cols-[repeat(100,minmax(0,1fr))] items-start">
+      {projects.map((work, index) => {
+        const { position, frame, sizes, reveal, parallax, showYear, crop } = compositions[index] ?? archiveCompositions[(index - compositions.length) % archiveCompositions.length];
+        const image = (
+          <span data-flip-id={work._id} className={`relative block bg-surface group-focus-visible/rollover:before:opacity-0 group-focus-visible/rollover:after:opacity-0 ${photoCorners} ${frame}`}>
+            <span data-image-reveal={reveal} className="absolute inset-0 block overflow-hidden">
+              <span data-parallax-image={parallax ? "gallery" : undefined} className="absolute inset-0">
+                {work.image && <Photograph src={work.image} alt="" sizes={sizes} className={`${interactivePhoto} ${crop ?? ""}`} />}
+              </span>
+            </span>
+          </span>
+        );
+        return (
+          <Link key={work._id} href={projectHref(work)} className={`group/rollover block min-w-0 text-left ${position}`} aria-label={`View ${work.title}`}>
+            <ProjectImageTransition id={work._id}>{image}</ProjectImageTransition>
+            <span className={`mt-1.5 flex items-baseline gap-x-1.5 text-caption leading-tight font-normal md:mt-2 md:text-sm ${showYear ? "justify-between" : ""}`}>
+              <TextRollover text={work.title} />
+              <span className="inline-flex shrink-0 items-baseline gap-1">
+                {showYear && <span>{work.year}</span>}
+                <span className="motion-safe:transition-transform motion-safe:ease-roll motion-safe:engaged:translate-x-0.5 motion-safe:engaged:-translate-y-0.5"><Arrow /></span>
+              </span>
+            </span>
+          </Link>
+        );
+      })}
+    </div>
+  );
+}
+export function ProjectGallery({ featuredProjects, title }: { featuredProjects: Project[]; title: string }) {
+  return (
+    <section id="projects" aria-labelledby="projects-title" className={`page-container ${sectionOffset} pt-[clamp(5rem,12vw,14rem)] pb-[clamp(2.5rem,6vw,7rem)] text-black`}>
+      <header className="mb-[clamp(1.5rem,6.5vw,8rem)] flex items-baseline justify-between gap-4 text-caption font-normal md:text-sm">
+        <h2 id="projects-title">{title}</h2>
+        <span>(2020 — 2025)</span>
+      </header>
+      <ProjectFigures projects={featuredProjects} />
+      <Link href="/works" className={`${darkPillAction} mt-[clamp(2.5rem,5.5vw,6rem)]`}>
+        <PillLabel text="View all works" />
+      </Link>
     </section>
   );
 }

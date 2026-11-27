@@ -4,8 +4,13 @@ import { Button } from "@/components/ui/button";
 export const label = "text-caption font-bold uppercase tracking-label";
 export const sectionOffset = "scroll-mt-header md:scroll-mt-14";
 export const interactivePhoto = "motion-safe:transition-transform motion-safe:duration-(--motion-roll) motion-safe:ease-roll motion-safe:engaged:scale-[1.025]";
+export const photoCorners = [
+  "before:pointer-events-none before:absolute before:-top-1 before:-left-1 before:size-[clamp(0.625rem,1vw,1.125rem)] before:border-t-[3px] before:border-l-[3px] before:border-ink/70",
+  "after:pointer-events-none after:absolute after:-right-1 after:-bottom-1 after:size-[clamp(0.625rem,1vw,1.125rem)] after:border-r-[3px] after:border-b-[3px] after:border-ink/70",
+].join(" ");
 export const pillAction = "group/rollover inline-flex min-h-11 w-fit items-center gap-4 rounded-full px-4 text-sm leading-none font-bold";
 export const pillArrow = "motion-safe:transition-transform motion-safe:ease-roll motion-safe:engaged:translate-x-1";
+export const darkPillAction = `${pillAction} bg-ink text-paper`;
 
 export function Arrow({ direction = "up-right" }: { direction?: "up-right" | "down" | "right" }) {
   return <span aria-hidden="true" className="inline-block font-sans font-medium leading-none">{direction === "down" ? "↓" : direction === "right" ? "→" : "↗"}</span>;
@@ -29,6 +34,15 @@ export function TextRollover({ text, className = "" }: { text: string; className
 
 export function ActionDot() {
   return <span aria-hidden="true" className="size-[0.7em] shrink-0 rounded-full border border-current engaged:bg-current motion-safe:transition-[scale,background-color] motion-safe:duration-(--motion-roll) motion-safe:ease-roll motion-safe:engaged:scale-60" />;
+}
+
+export function PillLabel({ text }: { text: string }) {
+  return (
+    <>
+      <TextRollover text={text} />
+      <span className={pillArrow}><Arrow direction="right" /></span>
+    </>
+  );
 }
 
 export function TextLink({ href, children }: { href: string; children: string }) {

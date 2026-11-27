@@ -29,6 +29,11 @@ export type Project = {
   year?: number | string | null;
   shortDescription?: string | null;
   image?: string | null;
+  alt?: string;
+  category?: string;
+  status?: string;
+  role?: string;
+  collaborators?: string;
 };
 
 export type Profile = {
@@ -42,21 +47,127 @@ export type Profile = {
 };
 
 export const featured: Project[] = [
-  { _id: "orange-groove-residence", title: "Orange Groove Residence", location: "Matina, Davao City", year: 2025, image: "/work/orange-groove-residence.webp" },
-  { _id: "samal-rest-house", title: "Samal Rest House", location: "Island Garden City of Samal", year: 2025, image: "/work/samal-site-overview.webp" },
-  { _id: "toril-residence", title: "Toril Residence", location: "Toril, Davao City", year: 2025, image: "/work/toril-interior.webp" },
-  { _id: "cotabato-housing", title: "Cotabato Housing Development", location: "Cotabato City", year: 2022, image: "/work/cotabato-housing.webp" },
+  {
+    _id: "samal-rest-house",
+    title: "Samal Rest House Development",
+    location: "Island Garden City of Samal",
+    year: 2025,
+    category: "Private rest house",
+    status: "For construction",
+    role: "Design and planning",
+    image: "/work/samal-featured.webp",
+    alt: "Single-storey rest house with deep eaves, an open veranda and a terraced garden",
+    shortDescription: "An open plan and shaded outdoor deck frame views from a hilltop in Samal.",
+  },
+  {
+    _id: "orange-groove-residence",
+    title: "Orange Groove Residence",
+    location: "Matina, Davao City",
+    year: 2025,
+    category: "Two-storey residence",
+    status: "For construction",
+    role: "Design and planning",
+    image: "/work/orange-groove-featured.webp",
+    alt: "Two-storey residence with stone cladding, timber accents and a projecting roof",
+  },
+  {
+    _id: "mintal-apartment",
+    title: "Mintal Apartment Development",
+    location: "Mintal, Davao City",
+    year: 2022,
+    category: "Apartment and commercial development",
+    status: "Design development",
+    role: "Architect and designer",
+    image: "/work/mintal-apartment.webp",
+    alt: "Street-level visualization of apartment balconies and timber screens",
+    shortDescription: "A mixed-use apartment and commercial development near a high school and university in Mintal.",
+  },
+  {
+    _id: "inland-resort",
+    title: "Inland Resort Development",
+    location: "Davao de Oro",
+    year: 2023,
+    category: "Private inland resort",
+    status: "Design development",
+    role: "Design and planning",
+    image: "/work/inland-resort-featured.webp",
+    alt: "Aerial visualization of a resort arranged among trees on a mountainside",
+    shortDescription: "A mountainside resort concept drawing on local vernacular architecture.",
+  },
+  {
+    _id: "cotabato-commercial",
+    title: "Cotabato Commercial Building",
+    location: "Cotabato City",
+    year: 2023,
+    category: "Two-storey commercial and retail building",
+    status: "Design development",
+    role: "Architect and designer",
+    image: "/work/cotabato-commercial.webp",
+    alt: "Corner view of a two-storey commercial building with glazed shopfronts",
+    shortDescription: "The design uses earth tones and clean lines to distinguish the retail and office spaces.",
+  },
+  {
+    _id: "agdao-residence",
+    title: "Agdao Residential Project",
+    location: "Agdao, Davao City",
+    year: 2021,
+    category: "Residence",
+    status: "Completed",
+    role: "Architect and designer",
+    image: "/work/agdao-residence.webp",
+    alt: "Street photograph of the completed Agdao residence behind a metal gate",
+  },
+  {
+    _id: "cor-jesu-graduate-school",
+    title: "Cor Jesu Graduate School",
+    location: "Digos City",
+    year: 2020,
+    category: "University and institutional complex",
+    status: "Design development",
+    role: "Architect and designer",
+    collaborators: "Ar. Salvador Mascardo and Ar. Neil Punsalan",
+    image: "/work/cor-jesu-graduate-school-rear.webp",
+    alt: "Visualization of the Cor Jesu Graduate School rear entrance with red façades",
+    shortDescription: "The graduate school is part of the Cor Jesu College design and master plan in Digos City.",
+  },
 ];
 
-export function selectFeaturedProjects(projects: Project[] = []) {
-  const seen = new Set<string>();
+const additionalWorks: Project[] = [
+  { _id: "toril-residence", title: "Toril Residence", location: "Toril, Davao City", year: 2025, category: "Single-storey residence", status: "Building permit processing", role: "Design and planning", image: "/work/toril-interior.webp", alt: "Toril Residence interior visualization with timber finishes and a daylight-lit dining room" },
+  { _id: "cotabato-housing", title: "Cotabato Housing Development", location: "Cotabato City", year: 2022, category: "Housing and estate development", status: "Design development", role: "Design and planning", image: "/work/cotabato-housing.webp", alt: "Aerial visualization of the proposed Cotabato housing development", shortDescription: "A proposed neighbourhood for cooperative members and households relocating from the city centre." },
+  {
+    _id: "spamast-administration-building",
+    title: "SPAMAST Administration Building",
+    location: "Malita, Davao Occidental",
+    year: 2021,
+    category: "Office and administration building",
+    status: "Design development",
+    role: "Architect and designer",
+    collaborators: "Ar. Salvador Mascardo and SMM Associates",
+    image: "/work/spamast-admin-building.webp",
+    alt: "SPAMAST administration building proposal with vertical fins across a three-storey glazed facade",
+  },
+];
 
-  return [...projects, ...featured].filter(project => {
-    const title = project.title.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
-    if (!project.image || title === "cotabatocommunitymosque" || seen.has(title)) return false;
+export function projectHref(project: Project) {
+  return `/works/${encodeURIComponent(project._id)}`;
+}
+
+export function selectPortfolioProjects(projects: Project[] = []) {
+  const seen = new Set<string>();
+  const ids = new Set<string>();
+
+  return [...featured, ...additionalWorks, ...projects].filter(project => {
+    const title = project.title.toLowerCase()
+      .replace(/\b(?:project|development|building)\b/g, "")
+      .replace(/[^\p{L}\p{N}]/gu, "")
+      .replace("orangegroove", "orangegrove")
+      .replace("agdaoresidential", "agdaoresidence");
+    if (!project.image || ids.has(project._id) || title.includes("cotabatocommunitymosque") || seen.has(title)) return false;
     seen.add(title);
+    ids.add(project._id);
     return true;
-  }).slice(0, featured.length);
+  });
 }
 
 export const disciplines = [

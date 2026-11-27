@@ -23,7 +23,7 @@ export function InteractionSurface({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <div ref={surface} id="home" className="group/landing min-h-screen font-medium [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2 [&_button:focus-visible]:outline-2 [&_button:focus-visible]:outline-offset-2"
+    <div ref={surface} id="home" className="min-h-screen font-medium [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2 [&_button:focus-visible]:outline-2 [&_button:focus-visible]:outline-offset-2"
       onPointerDownCapture={event => {
         if (event.pointerType === "mouse" || !event.isPrimary) return;
         clearPress();

@@ -1,5 +1,6 @@
 import { Arrow, Photograph, TextRollover } from "./editorial";
 import { photos, studio } from "./studio-content";
+import { ArchitecturalOpening } from "@/components/site/architectural-opening";
 
 const titleLines = ["Architecture is at the", "heart of everything we do."];
 
@@ -19,17 +20,14 @@ export function HeroEntrance({ title, subtitle, image }: { title: string; subtit
         <div className="flex items-end justify-end gap-4">
           {subtitle && <p className="mr-auto max-w-sm text-sm tracking-tight md:text-base">{subtitle}</p>}
           <a href="#projects" className="group/rollover inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-bold tracking-tight md:text-lg">
-            <TextRollover text="View" /><Arrow direction="down" />
+            <TextRollover text="View featured works" /><Arrow direction="down" />
           </a>
         </div>
       </div>
       <div className="grid grid-cols-10 items-end gap-y-5">
-        <div data-hero-image="" className="relative col-span-10 aspect-[5/4] overflow-hidden bg-surface sm:col-span-6">
-          <div data-parallax-image="" className="absolute inset-0">
-            <Photograph src={image} alt={image === photos.exterior ? "Toril Residence exterior with broad eaves and timber soffits" : "Featured architecture from MXM Design Studio"} sizes="(min-width: 640px) 60vw, 100vw" eager />
-          </div>
-        </div>
-        <div data-hero-image="" className="relative col-span-5 col-start-6 aspect-[5/6] overflow-hidden bg-surface sm:col-span-3 sm:col-start-8">
+        <ArchitecturalOpening src={image} alt={image === photos.exterior ? "Toril Residence exterior with broad eaves and timber soffits" : "Featured architecture from MXM Design Studio"}
+          sizes="(min-width: 640px) 60vw, 100vw" origin="left" eager className="col-span-10 aspect-[5/4] sm:col-span-6" />
+        <div data-hero-image="interior" className="relative col-span-5 col-start-6 aspect-[5/6] overflow-hidden bg-surface sm:col-span-3 sm:col-start-8">
           <Photograph src={photos.dining} alt="Toril Residence kitchen and dining area lit by high windows" sizes="(min-width: 640px) 30vw, 50vw" />
         </div>
       </div>

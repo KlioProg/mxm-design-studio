@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${stackSansText.variable} ${stackSansHeadline.variable} antialiased motion-safe:scroll-smooth`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${stackSansText.variable} ${stackSansHeadline.variable} antialiased motion-safe:scroll-smooth`}>
       <body className="bg-paper font-sans text-ink selection:bg-accent selection:text-ink">{children}</body>
     </html>
   );

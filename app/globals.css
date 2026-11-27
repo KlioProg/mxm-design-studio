@@ -30,7 +30,7 @@
   --color-muted: #595a53;
   --color-rule: #c9c9bf;
   --color-accent: #b3f509;
-  --spacing-header: 5.5rem;
+  --spacing-header: 6.25rem;
   --spacing-section: clamp(4rem, 8vw, 9rem);
   --spacing-grid: clamp(0.9rem, 1.8vw, 2rem);
   --radius-control: 0.1875rem;
@@ -45,4 +45,16 @@
   --ease-roll: cubic-bezier(0.76, 0, 0.24, 1);
   --motion-roll: 400ms;
   --default-transition-duration: 220ms;
+}
+
+::view-transition { pointer-events: none; }
+::view-transition-old(root) { display: none; }
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-group(.project-image) { z-index: 2; animation-duration: 500ms; animation-timing-function: var(--ease-studio); }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
 }

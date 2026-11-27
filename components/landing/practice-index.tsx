@@ -43,7 +43,7 @@ export function PracticeIndex() {
               ))}
             </div>
             <div ref={tabs} role="tablist" aria-labelledby="practice-title" aria-orientation="vertical"
-              className="mt-5 grid w-fit max-w-full auto-cols-max grid-flow-col grid-rows-3 justify-items-start gap-x-grid md:mt-8"
+              className="mt-5 grid w-fit max-w-full grid-flow-col grid-cols-[repeat(2,minmax(0,max-content))] grid-rows-3 justify-items-start gap-x-grid md:mt-8"
               onBlur={event => {
                 if (!event.currentTarget.contains(event.relatedTarget)) setFocused(null);
               }}>
@@ -54,7 +54,7 @@ export function PracticeIndex() {
                   onFocus={() => setFocused(index)}
                   onKeyDown={event => moveFocus(event, index)}
                   onClick={() => (scrollToDiscipline.current ?? setActive)(index)}
-                  className="group/rollover min-h-9 max-w-full cursor-pointer text-left text-sm font-normal text-black md:min-h-8 md:text-base">
+                  className="group/rollover relative flex min-h-9 max-w-full cursor-pointer items-center text-left text-sm font-normal text-black after:pointer-events-none after:absolute after:bottom-0.5 after:left-0 after:h-0.5 after:w-4 after:origin-left after:scale-x-0 after:bg-current aria-selected:after:scale-x-100 motion-safe:after:transition-transform motion-safe:after:duration-200 motion-safe:after:ease-roll md:min-h-8 md:text-base">
                   <TextRollover text={discipline.name} />
                 </button>
               ))}
